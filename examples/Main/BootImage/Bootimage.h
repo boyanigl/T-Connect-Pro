@@ -2,8 +2,8 @@
 #define BOOTIMAGE_H
 
 
-bool BootImage_InitializeDIsplay(void);
-
-
+bool BootImage_InitializeDisplay(void);
+void BootImage_fadeIn(void);
+void BootImage_fadeOut(void);
 
 #endif

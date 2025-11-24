@@ -1,19 +1,27 @@
 
 #include <Arduino.h>
 #include "Arduino_GFX_Library.h"
+
+#include "Types.h"
 #include "pin_config.h"
+#include "BootImage/BootImage.h"
+#include "BootImage/BootImage_Cfg.h"
 
 
 void setup(void)
 {
     Serial.begin(115200);
-    Serial.println("Ciallo");
+    Serial.println("Starting Initializing");
 
-    ledcAttachPin(SCREEN_BL, 1);
-    ledcSetup(1, 2000, 8);
-    ledcWrite(1, 255);
+    BootImage_InitializeDisplay();
+    Serial.println("Display Initialized");
+
+    /* Initialize drivers, applications, communications ... */
 
 
+    
+    delay(1000);   // visible for 1000 ms
+    BootImage_fadeOut();
 }
 
 void loop()
